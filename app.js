@@ -570,7 +570,7 @@ function validRepo(value){
  return found&&!/^\.+$/.test(found[2])?'https://github.com/'+found[1]+'/'+found[2]:''
 }
 function repository(){
- const defaultRepo=''
+ const defaultRepo='https://github.com/Deeps-Touch/huiyou-archive'
  try{return validRepo(localStorage.getItem('sourceRepository')||defaultRepo)}catch{return validRepo(defaultRepo)}
 }
 function sourceLink(){
@@ -581,9 +581,10 @@ function sourceDialog(){
  const repo=repository()
  openLayer(modal,'GitHub 源码',`<div class="row repoTitle">${gitMark()}<strong>洄游档案</strong><small>${repo?'已设置仓库':'尚未设置仓库'}</small></div>
  ${repo?`<a class="line" href="${html(repo)}" target="_blank" rel="noopener noreferrer">${html(repo.slice(19))}${I('ArrowUpRight',16)}</a>`:''}
- ${window.BACKUP?`<p>下载可独立运行的源码，内含虚构示例、启动器和测试，不含聊天备份、体检数据或收藏。</p><a class="primary" href="huiyou-source.zip" download>${I('Download',17)}下载源码 ZIP</a>`:''}
+ ${repo?`<div class="pills">${[['ANALYSIS.md','聊天分析方法'],['ARCHITECTURE.md','网站制作'],['AGENTS.md','AI 开发指南']].map(([path,title])=>`<a class="chip" target="_blank" rel="noopener noreferrer" href="${html(repo)}/blob/main/${path}">${title} ${I('ArrowUpRight',14)}</a>`).join('')}</div>`:''}
+ ${window.BACKUP?`<p>下载可独立运行的源码，内含虚构示例、启动器和测试，不含聊天备份、体检数据或收藏。</p><a class="primary" href="huiyou-source.zip" download>${I('Download',17)}下载源码 ZIP</a>`:repo?`<a class="primary" href="${html(repo)}/archive/refs/heads/main.zip" target="_blank" rel="noopener noreferrer">${I('Download',17)}下载源码 ZIP</a>`:''}
  <label class="lab">GitHub 仓库地址<input id="repoURL" placeholder="https://github.com/用户名/仓库名" value="${html(repo)}" autocomplete="off"></label>
- <small id="repoHelp">保存后，顶部 GitHub 图标将直接打开该仓库。地址仅保存在当前浏览器。</small>
+ <small id="repoHelp">顶部图标直达仓库。自定义地址仅在本浏览器生效，留空恢复项目默认地址。</small>
  <div class="row sub">${btn('保存地址','saveRepo','','soft')}<a href="https://github.com/new?name=huiyou-archive" target="_blank" rel="noopener noreferrer">新建仓库 ${I('ArrowUpRight',15)}</a></div>`,true)
 }
 function saveRepo(){

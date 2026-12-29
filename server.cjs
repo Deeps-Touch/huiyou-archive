@@ -36,6 +36,11 @@ function serve(req, res) {
     return;
   }
   fs.readFile(path.join(__dirname, name), (error, data) => {
+    // A fresh Git checkout deliberately excludes locally generated backup metadata.
+    if (name === 'backup.js' && error?.code === 'ENOENT') {
+      res.writeHead(200, { 'Content-Type': 'text/javascript; charset=utf-8' }).end('window.BACKUP=null;');
+      return;
+    }
     if (error) {
       res.writeHead(error.code === 'ENOENT' ? 404 : 500).end();
       return;

@@ -57,8 +57,10 @@ assert.deepEqual(txt.people.find(p=>p.id==='22222').names,['小林','林同学']
 assert.equal(txt.messages[0].senderName,'小林');
 assert.deepEqual(parse(JSON.stringify(txt)), txt);
 assert.throws(()=>parse(chat,'22223'), /本人账号/);
-if (process.argv[2]) {
-  const fixture = fs.readFileSync(process.argv[2], 'utf8').split('~~~jsonl')[1].split('~~~')[0].trim();
+{
+  const fixture = process.argv[2]
+    ? fs.readFileSync(process.argv[2], 'utf8').split('~~~jsonl')[1].split('~~~')[0].trim()
+    : fs.readFileSync(__dirname + '/sample.jsonl', 'utf8').trim();
   const prompt = parse(fixture + '\n' + fixture,'me');
   assert.equal(prompt.messages.length,14);
   assert.equal(prompt.duplicates,14);
