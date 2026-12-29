@@ -1,0 +1,19 @@
+# 本机数据、检查报告与导出
+backup.js
+*.bak
+*.db
+*.db-*
+*.sqlite*
+*.zip
+*.log
+*.csv
+*.json
+*.jsonl
+!sample.jsonl
+*.txt
+data/
+private/
+exports/
+__pycache__/
+node_modules/
+.env*
